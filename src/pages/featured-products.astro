@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedProductsClient from '../components/FeaturedProductsClient';
+---
+
+<BaseLayout
+  title="Featured Products | American Car Labz"
+  description="Featured automotive products with images, pricing, and ratings"
+>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="mb-8">
+      <h1 class="section-title">Featured Products</h1>
+      <p class="section-subtitle">
+        Products loaded from GET /api/featured-products with images, pricing, and ratings.
+        Add items to the cart to test the frontend checkout flow.
+      </p>
+    </div>
+
+    <FeaturedProductsClient client:load />
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryProductsClient from '../../components/CategoryProductsClient';
+import { getCategoryProductsWithFallback } from '../../lib/api';
+
+export async function getStaticPaths() {
+  return [
+    { params: { category: 'amplifiers' } },
+    { params: { category: 'subwoofers' } },
+    { params: { category: 'speakers' } },
+    { params: { category: 'demo' } },
+  ];
+}
+
+const { category } = Astro.params;
+const result = await getCategoryProductsWithFallback(category!, 0);
+const initialData = result.ok ? result.data : undefined;
+const fetchError = result.ok ? null : result.error.message;
+
+const displayCategory = category!
+  .split('-')
+  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(' ');
+---
+
+<BaseLayout
+  title={`${displayCategory} | American Car Labz`}
+  description={`Browse ${displayCategory} products from the American Car Labz API`}
+>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-red-600">Category</p>
+      <h1 class="section-title">{displayCategory}</h1>
+      <p class="section-subtitle">
+        Products from GET /api/category/{category}?page=0 with fallback to /api/products/{category}.
+      </p>
+      {
+        fetchError && (
+          <div class="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            Initial server fetch failed — client will retry. ({fetchError})
+          </div>
+        )
+      }
+    </div>
+
+    <CategoryProductsClient
+      category={category!}
+      initialData={initialData}
+      client:load
+    />
+  </section>
+</BaseLayout>

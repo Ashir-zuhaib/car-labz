@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import CartBadge from '../components/CartBadge';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'American Car Labz Product Showcase',
+  description = 'Astro + React showcase powered by the American Car Labz public API',
+} = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/brands', label: 'Brands' },
+  { href: '/featured-products', label: 'Featured' },
+  { href: '/category/amplifiers', label: 'Amplifiers' },
+  { href: '/cart', label: 'Cart' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-900 text-white shadow-lg">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <a href="/" class="flex min-w-0 items-center gap-3">
+          <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-red-600 font-bold text-white">
+            ACL
+          </div>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-bold sm:text-base">American Car Labz</p>
+            <p class="hidden text-xs text-slate-400 sm:block">Product Showcase</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="/cart"
+            class="relative rounded-lg p-2 text-slate-300 transition hover:bg-slate-800 hover:text-white"
+            aria-label="View cart"
+          >
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              />
+            </svg>
+            <CartBadge client:load />
+          </a>
+        </div>
+      </div>
+
+      <nav class="border-t border-slate-800 px-4 py-2 md:hidden" aria-label="Mobile navigation">
+        <div class="flex gap-1 overflow-x-auto pb-1">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                class="whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+    </header>
+
+    <main class="min-h-[calc(100vh-12rem)]">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-semibold text-slate-900">American Car Labz Product Showcase</p>
+            <p class="mt-1 text-sm text-slate-600">
+              Astro + React · Data from live public API
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 text-sm text-slate-600">
+            <a href="/brands" class="hover:text-red-600">Brands</a>
+            <a href="/featured-products" class="hover:text-red-600">Featured Products</a>
+            <a href="/category/amplifiers" class="hover:text-red-600">Amplifiers</a>
+            <a href="/cart" class="hover:text-red-600">Cart</a>
+          </div>
+        </div>
+        <p class="mt-8 border-t border-slate-100 pt-6 text-center text-xs text-slate-400">
+          Checkout and payments are disabled.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

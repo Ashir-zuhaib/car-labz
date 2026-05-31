@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductDetail from '../../components/ProductDetail';
+import { findProduct } from '../../lib/api';
+import { getProductTitle } from '../../lib/product-utils';
+
+const productId = Astro.url.searchParams.get('id') || undefined;
+const categoryHint = Astro.url.searchParams.get('category') || undefined;
+
+const result = productId
+  ? await findProduct({ id: productId, category: categoryHint })
+  : { ok: true as const, data: null };
+
+const product = result.ok ? result.data : null;
+const pageTitle = product
+  ? `${getProductTitle(product)} | American Car Labz`
+  : 'Product | American Car Labz';
+---
+
+<BaseLayout title={pageTitle}>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ProductDetail
+      productId={productId}
+      categoryHint={categoryHint}
+      initialProduct={product}
+      client:load
+    />
+  </section>
+</BaseLayout>

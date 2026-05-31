@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoCart from '../components/DemoCart';
+---
+
+<BaseLayout
+  title="Cart | American Car Labz"
+  description="Frontend-only cart powered by localStorage"
+>
+  <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="mb-8">
+      <h1 class="section-title">Cart</h1>
+      <p class="section-subtitle">
+        A frontend-only cart stored in localStorage. No real payments are processed.
+      </p>
+    </div>
+
+    <DemoCart client:load />
+  </section>
+</BaseLayout>

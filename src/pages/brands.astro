@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandsGrid from '../components/BrandsGrid';
+import { getBrands } from '../lib/api';
+
+const result = await getBrands();
+const brands = result.ok ? result.data : [];
+const error = result.ok ? null : result.error.message;
+---
+
+<BaseLayout
+  title="Brands | American Car Labz"
+  description="Browse automotive audio brands from the American Car Labz API"
+>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="mb-8">
+      <h1 class="section-title">Brands</h1>
+      <p class="section-subtitle">
+        {
+          result.ok && result.data.length
+            ? `${result.data.length} brands loaded from GET /api/brands`
+            : 'Automotive audio brands from the live API.'
+        }
+      </p>
+    </div>
+
+    <BrandsGrid brands={brands} error={error} client:load />
+  </section>
+</BaseLayout>

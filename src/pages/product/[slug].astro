@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductDetail from '../../components/ProductDetail';
+import { buildProductCatalog } from '../../lib/api';
+import { getProductTitle } from '../../lib/product-utils';
+import type { Product } from '../../types/product';
+
+export async function getStaticPaths() {
+  const catalog = await buildProductCatalog();
+  return catalog.map(({ slug, categoryHint, product }) => ({
+    params: { slug },
+    props: { categoryHint, product },
+  }));
+}
+
+const { slug } = Astro.params;
+const { categoryHint, product } = Astro.props as {
+  categoryHint?: string;
+  product: Product;
+};
+
+const categoryFromQuery = Astro.url.searchParams.get('category') || undefined;
+const resolvedCategory = categoryFromQuery || categoryHint;
+const pageTitle = `${getProductTitle(product)} | American Car Labz`;
+---
+
+<BaseLayout title={pageTitle}>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ProductDetail
+      slug={slug}
+      categoryHint={resolvedCategory}
+      initialProduct={product}
+      client:load
+    />
+  </section>
+</BaseLayout>
