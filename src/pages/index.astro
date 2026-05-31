@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FeaturedProductsClient from '../components/FeaturedProductsClient';
-import BrandsGrid from '../components/BrandsGrid';
+import ProductGrid from '../components/ProductGrid.astro';
+import BrandsGrid from '../components/BrandsGrid.astro';
 import { getBrands, getFeaturedProducts } from '../lib/api';
 
 const brandsResult = await getBrands();
@@ -25,8 +25,7 @@ const featuredError = featuredResult.ok ? null : featuredResult.error.message;
         <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
           American Car Labz Product Showcase
         </h1>
-        <p class="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">
-          A polished client-facing showcase built with Astro and React, powered by the American Car Labz public API.
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
           Browse brands, featured products, and category listings with real product images and data.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
@@ -55,16 +54,16 @@ const featuredError = featuredResult.ok ? null : featuredResult.error.message;
       </a>
     </div>
 
-    <FeaturedProductsClient
-      initialProducts={featuredError ? undefined : featuredProducts}
-      limit={8}
-      client:load
-    />
     {
-      featuredError && (
-        <p class="mt-4 text-center text-sm text-red-600">
-          Server prefetch failed — loading client-side. ({featuredError})
-        </p>
+      featuredError ? (
+        <div class="rounded-xl border border-red-200 bg-red-50 p-6 text-center">
+          <p class="text-red-700">{featuredError}</p>
+        </div>
+      ) : (
+        <ProductGrid
+          products={featuredProducts.slice(0, 8)}
+          emptyMessage="No featured products available at this time."
+        />
       )
     }
   </section>
@@ -84,11 +83,7 @@ const featuredError = featuredResult.ok ? null : featuredResult.error.message;
         </a>
       </div>
 
-      <BrandsGrid
-        brands={brands.slice(0, 12)}
-        error={brandsError}
-        client:load
-      />
+      <BrandsGrid brands={brands.slice(0, 12)} error={brandsError} />
     </div>
   </section>
 

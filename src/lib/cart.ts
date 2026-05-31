@@ -34,13 +34,19 @@ export function productToCartItem(product: Product, quantity = 1): CartItem {
 }
 
 export function addToCart(product: Product, quantity = 1): CartItem[] {
+  return addToCartFromItem(productToCartItem(product, quantity));
+}
+
+export function addToCartFromItem(item: CartItem): CartItem[] {
   const items = loadCart();
-  const existing = items.find((item) => String(item.id) === String(product.id));
+  const existing = items.find(
+    (cartItem) => String(cartItem.id) === String(item.id),
+  );
 
   if (existing) {
-    existing.quantity += quantity;
+    existing.quantity += item.quantity;
   } else {
-    items.push(productToCartItem(product, quantity));
+    items.push(item);
   }
 
   saveCart(items);

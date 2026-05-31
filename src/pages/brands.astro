@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BrandsGrid from '../components/BrandsGrid';
+import BrandsGrid from '../components/BrandsGrid.astro';
 import { getBrands } from '../lib/api';
 
 const result = await getBrands();
@@ -24,6 +24,6 @@ const error = result.ok ? null : result.error.message;
       </p>
     </div>
 
-    <BrandsGrid brands={brands} error={error} client:load />
+    <BrandsGrid brands={brands} error={error} />
   </section>
 </BaseLayout>

@@ -15,6 +15,7 @@ interface ProductCardProps {
   showBrand?: boolean;
   showRating?: boolean;
   onAddToCart?: (product: Product) => void;
+  priority?: boolean;
 }
 
 export default function ProductCard({
@@ -22,6 +23,7 @@ export default function ProductCard({
   showBrand = true,
   showRating = true,
   onAddToCart,
+  priority = false,
 }: ProductCardProps) {
   const [imageSrc, setImageSrc] = useState(
     product.thumbnail || product.image || product.images?.[0] || PLACEHOLDER_IMAGE,
@@ -46,7 +48,12 @@ export default function ProductCard({
         <img
           src={imageSrc}
           alt={title}
-          loading="lazy"
+          width={400}
+          height={400}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="h-full w-full object-contain p-4 transition duration-300 group-hover:scale-105"
           onError={() => setImageSrc(PLACEHOLDER_IMAGE)}
         />
