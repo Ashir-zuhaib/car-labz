@@ -1,6 +1,6 @@
-# American Car Labz Product Showcase
+# Car Labz Product Showcase
 
-A polished client-facing demo built with **Astro**, **React**, and **Tailwind CSS**. It consumes the American Car Labz public API to display product images, brand listings, category pages, and a frontend-only demo cart.
+A polished client-facing demo built with **Astro**, **React**, and **Tailwind CSS**. It consumes the  Car Labz public API to display product images, brand listings, category pages, and a frontend-only demo cart.
 
 ## Quick Start
 
@@ -49,14 +49,14 @@ All API access goes through `src/lib/api.ts`.
 | POST | `/api/checkout` | Not called (demo safety) |
 | POST | `/api/checkout/verify` | Not called (demo safety) |
 
-**Base URL:** `https://americancarlabz.vercel.app/api`
+**Base URL:** ``
 
 ## Changing the API Base URL
 
 Set the environment variable in `.env`:
 
 ```env
-PUBLIC_API_BASE_URL=https://americancarlabz.vercel.app/api
+PUBLIC_API_BASE_URL="your api base url"
 ```
 
 The app reads this via `import.meta.env.PUBLIC_API_BASE_URL` in `src/lib/api.ts`. If unset, it falls back to the production URL above.
